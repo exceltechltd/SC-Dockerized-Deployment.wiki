@@ -10,7 +10,7 @@
    PASSWORD=Excel-ASP@2023
 ```
 
-* [Download the Database](https://github.com/excel-azmin/Smart-Care-Plus-Ubuntu-Deployment/raw/main/SC%2B.sql)
+* [Download the Database](https://github.com/exceltechltd/SC-Dockerized-Deployment/raw/main/SC%2B.sql)
 * Follow the reference images to restore the database 
 
 1. Step-1:
