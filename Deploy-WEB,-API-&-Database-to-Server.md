@@ -7,7 +7,7 @@
 * **Click Primary** 
 * **Create new Stack**
 * `Stacks > Add Stacks > smart-care`
-* **Add the YML configuration from [here](https://github.com/excel-azmin/Smart-Care-Plus-Ubuntu-Deployment/wiki/smart-care.yml)**
+* **Add the YML configuration from [here](https://github.com/exceltechltd/SC-Dockerized-Deployment/wiki/smart-care.yml)**
 * **Use environment variable**
 * `SITE` `sc.example.com`
 * `API` `scapi.example.com`
