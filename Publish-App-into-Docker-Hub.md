@@ -36,4 +36,4 @@
 * `docker push {username}/sc-web:v0.0.1` 
 
 
-[Next](https://github.com/excel-azmin/Smart-Care-Plus-Ubuntu-Deployment/wiki/Deploy-WEB,-API-&-Database-to-Server)
+[Next](https://github.com/exceltechltd/SC-Dockerized-Deployment/wiki/Deploy-WEB,-API-&-Database-to-Server)
