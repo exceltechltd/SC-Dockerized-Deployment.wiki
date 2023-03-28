@@ -11,3 +11,5 @@ ufw allow ssh
 systemctl status ssh
 init 6
 ```
+
+[Next](https://github.com/exceltechltd/SC-Dockerized-Deployment/wiki/Login-Server-Using-PuTTY)
