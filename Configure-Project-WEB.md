@@ -12,7 +12,7 @@
 
 * `touch Dockerfile`
 * `nano Dockerfile`
-* Past the following Coder from [here](https://github.com/excel-azmin/Smart-Care-Plus-Ubuntu-Deployment/wiki/Dockerfile-For-WEB)
+* Past the following Coder from [here](https://github.com/exceltechltd/SC-Dockerized-Deployment/wiki/Dockerfile-For-WEB)
 
 
 ## Create Dockerignore file for WEB
@@ -21,7 +21,7 @@
 
 * `touch .dockerignore`
 * `nano .dockerignore`
-* Past the following Coder from [here](https://github.com/excel-azmin/Smart-Care-Plus-Ubuntu-Deployment/wiki/Dockerignone-For-WEB)
+* Past the following Coder from [here](https://github.com/exceltechltd/SC-Dockerized-Deployment/wiki/Dockerignone-For-WEB)
 * Save & Exit
 
 ## Now Create Docker Image for WEB
