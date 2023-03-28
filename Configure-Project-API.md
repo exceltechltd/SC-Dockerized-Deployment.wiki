@@ -60,7 +60,7 @@ Now Save and exit
 
 * `touch Dockerfile`
 * `nano Dockerfile`
-* Past the following Coder from [here](https://github.com/excel-azmin/Smart-Care-Plus-Ubuntu-Deployment/wiki/Dockerfile-For-API)
+* Past the following Coder from [here](https://github.com/exceltechltd/SC-Dockerized-Deployment/wiki/Dockerfile-For-API)
 * Save & Exit
 
 ## Create Dockerignore file for API
@@ -69,7 +69,7 @@ Now Save and exit
 
 * `touch .dockerignore`
 * `nano .dockerignore`
-* Past the following Coder from [here](https://github.com/excel-azmin/Smart-Care-Plus-Ubuntu-Deployment/wiki/Dockerignone-For-API)
+* Past the following Coder from [here](https://github.com/exceltechltd/SC-Dockerized-Deployment/wiki/Dockerignone-For-API)
 * Save & Exit
 
 ## Create Docker Image For our Application
