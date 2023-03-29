@@ -2,9 +2,9 @@
 
 **Complete Following Process Step by Step to deploy the `Smart Care` Apps into `Ubuntu Server` using `Docker Swarm Rocks`**
 
-* Collect a Ubuntu Server OS from  [ [GCP](https://cloud.google.com/), [AWS](https://aws.amazon.com/), [Azure](https://azure.microsoft.com/en-us/) ] Or You Can Install [Ubuntu Server OS on Your Machine](https://ubuntu.com/tutorials/install-ubuntu-server#1-overview) with `20.04 LTS` version
+* Collect a Ubuntu Server VM from  [ [GCP](https://cloud.google.com/), [AWS](https://aws.amazon.com/), [Azure](https://azure.microsoft.com/en-us/) ] Or You Can Install [Ubuntu Server OS on your Physical Machine](https://ubuntu.com/tutorials/install-ubuntu-server#1-overview) For this demonstration, we're considering: `Ubuntu 20.04 LTS`
 * [Install OpenSSH Server](https://github.com/exceltechltd/SC-Dockerized-Deployment/wiki/Install-OpenSSH-Server)
-* [Login Your Server Using `PuTTY`](https://github.com/exceltechltd/SC-Dockerized-Deployment/wiki/Login-Server-Using-PuTTY) If You Don't Have [Install](https://www.putty.org/) `PuTTY`
+* [Login to your Server Using `PuTTY`](https://github.com/exceltechltd/SC-Dockerized-Deployment/wiki/Login-Server-Using-PuTTY). If you don't have `PuTTY`, you can [Install from here](https://www.putty.org/) 
 * [Add A Record](https://github.com/exceltechltd/SC-Dockerized-Deployment/wiki/Add-A-Record)
 * [Docker Swarm Setup](https://github.com/exceltechltd/SC-Dockerized-Deployment/wiki/Docker-Swarm-Setup)
 * [Traefik Setup](https://github.com/exceltechltd/SC-Dockerized-Deployment/wiki/Traefik-Setup)
