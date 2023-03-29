@@ -1,5 +1,3 @@
-# Install OpenSSH Server
-
 * Use Root User
 * Run all the command one by one top of your terminal
 
