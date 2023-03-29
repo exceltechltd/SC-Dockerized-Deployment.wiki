@@ -51,4 +51,4 @@ Single Server: With Docker Swarm mode you can start with a "cluster" of a single
 
 
 
-[Next](https://github.com/exceltechltd/SC-Dockerized-Deployment/wiki/Traefik-Setup)
+[Next](https://github.com/exceltechltd/SC-Dockerized-Deployment/wiki/Traefik-Proxy-Setup-with-HTTPS)
