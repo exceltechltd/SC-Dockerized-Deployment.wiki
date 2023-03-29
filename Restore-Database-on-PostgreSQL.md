@@ -1,7 +1,5 @@
-# Restore Database
-
 * [Download pgAdmin](https://www.pgadmin.org/download/)
-* Connect your Database with following credential
+* Connect your Database with following credentials
 
 ```
    DB_SERVER={Your Server IP}
@@ -39,20 +37,16 @@
 
 **Once you have done Database restoration part then you will be able to access the application**
 
-* Log into your application `tuso.example.com`
 
-# Login Credential 
+## Congratulations!! You have successfully containerized the SC App.
+
+**Login into your application `sc.example.com` using the following credentials**
 
 * Username : `Admin`
 * Password : `12345678`
 
-
-## Congratulations!! you have successfully done everything.
-
-* **Visit your domain `sc.example.com`**
-
 ![image](https://user-images.githubusercontent.com/92359442/221344309-ecb3c26d-d1fe-4a4a-a013-73060e82ef26.png)
 
 
-## Thank you so much. Please leave a comment & if you find an issue, we are always open to solve.
+## Thank you so much for following. Please leave a comment & if you find any issue, kindly let us know.
 
