@@ -1,5 +1,5 @@
-* Use Root User
-* Run all the command one by one top of your terminal
+* Use sudo/Root User
+* Run all the command sequentially on your terminal
 
 ```
 sudo su
