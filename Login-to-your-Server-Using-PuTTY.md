@@ -1,10 +1,8 @@
-# Login Server Using PuTTY
-
 `SSH` or Secure Shell, is a secure protocol for connecting to a remote server. To establish an SSH connection, you will need an SSH client app like PuTTY.
 
 * Open `PuTTY`
-* Enter you `Publice IP` then `Open`
-* Login as User `root` and  `Password`
+* Enter the `Public IP` of your Server then click `Open`
+* Login as User `root` and  `Password` [your_own_password]
 
 # Reference Images 
 
