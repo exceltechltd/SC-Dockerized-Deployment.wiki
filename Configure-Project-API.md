@@ -1,4 +1,5 @@
-We are already completed all of server configuration to deploy our project into production server. So, our server part is okay. Now, we will configure our project.
+We have already completed readiness of our server environment and now we're ready to deploy our project into production server.
+Our server part is ready and in the next steps we will configure our SC project.
 
 ## Let's get started
 
@@ -36,11 +37,11 @@ Now Save and exit
 * Change environment `"ASPNETCORE_ENVIRONMENT": "Production"`
 * Save and Exit
 
-**Create a Json File for Production**
+**Create a JSON File for Production**
 
 * `touch appsettings.Production.json`
 * `nano appsettings.Production.json`
-* past the following code then save and exit
+* paste the following code, then save and exit
 
 ```
 {
@@ -56,35 +57,92 @@ Now Save and exit
 
 ## Create Docker file for API
 
-**Make sure to file name should be like this `Dockerfile`**
+**MAKE SURE to name your file like this: `Dockerfile`**
 
 * `touch Dockerfile`
 * `nano Dockerfile`
-* Past the following Coder from [here](https://github.com/exceltechltd/SC-Dockerized-Deployment/wiki/Dockerfile-For-API)
+* Paste the following Code:
+
+```
+#See https://aka.ms/containerfastmode to understand how Visual Studio uses this Dockerfile to build your images for faster debugging.
+
+FROM mcr.microsoft.com/dotnet/aspnet:6.0 AS base
+WORKDIR /app
+EXPOSE 80
+
+FROM mcr.microsoft.com/dotnet/sdk:6.0 AS build
+WORKDIR /src
+COPY ["Api/Api.csproj", "Api/"]
+COPY ["Infrastructure.PostgreSQL/Infrastructure.PostgreSQL.csproj", "Infrastructure.PostgreSQL/"]
+COPY ["Domain/Domain.csproj", "Domain/"]
+COPY ["Utilities/Utilities.csproj", "Utilities/"]
+COPY ["Infrastructure/Infrastructure.csproj", "Infrastructure/"]
+RUN dotnet restore "Api/Api.csproj"
+COPY . .
+WORKDIR "/src/Api"
+RUN dotnet build "Api.csproj" -c Release -o /app/build
+
+FROM build AS publish
+RUN dotnet publish "Api.csproj" -c Release -o /app/publish /p:UseAppHost=false
+
+FROM base AS final
+WORKDIR /app
+COPY --from=publish /app/publish .
+ENTRYPOINT ["dotnet", "Api.dll"]
+```
+
 * Save & Exit
 
 ## Create Dockerignore file for API
 
-**Make sure to file name should be like this `.dockerignore`**
+**MAKE SURE to name your file like this: `.dockerignore`**
 
 * `touch .dockerignore`
 * `nano .dockerignore`
-* Past the following Coder from [here](https://github.com/exceltechltd/SC-Dockerized-Deployment/wiki/Dockerignone-For-API)
+* Paste the following Code:
+
+```
+**/.classpath
+**/.dockerignore
+**/.env
+**/.git
+**/.gitignore
+**/.project
+**/.settings
+**/.toolstarget
+**/.vs
+**/.vscode
+**/*.*proj.user
+**/*.dbmdl
+**/*.jfm
+**/azds.yaml
+**/bin
+**/charts
+**/docker-compose*
+**/Dockerfile*
+**/node_modules
+**/npm-debug.log
+**/obj
+**/secrets.dev.yaml
+**/values.dev.yaml
+LICENSE
+README.md
+```
+
 * Save & Exit
 
-## Create Docker Image For our Application
+## Create Docker Image for our Application
 
-**To Create Docker Image Enter the Root Directory of our Application and Run This Command**
+**To Create Docker Image Enter the Root Directory of our Application and Run the following Command**
 
-## Before run this we need to know what we actually doing
+* `docker build -t {Dockerhub Username}/sc-api:v0.0.1 --file .\Api\Dockerfile .`
+
+**The docker build command explanation is as follows**
 
 * `docker build` -> this command help us to create an image
 * `-t` -> we can define Tag & version of our application here
 * `--file` -> here we give the path of our application's Dockerfile
-* 
+ 
 
-## Now Create Docker Image for API
-
-* `docker build -t {Dockerhub Username}/sc-api:v0.0.1 --file .\Api\Dockerfile .`
 
 [Next](https://github.com/exceltechltd/SC-Dockerized-Deployment/wiki/Configure-Project-WEB)
