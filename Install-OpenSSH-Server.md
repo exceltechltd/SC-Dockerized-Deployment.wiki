@@ -10,4 +10,4 @@ systemctl status ssh
 init 6
 ```
 
-[Next](https://github.com/exceltechltd/SC-Dockerized-Deployment/wiki/Login-Server-Using-PuTTY)
+[Next](https://github.com/exceltechltd/SC-Dockerized-Deployment/wiki/Login-to-your-Server-Using-PuTTY)
