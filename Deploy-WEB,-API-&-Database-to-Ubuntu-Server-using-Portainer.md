@@ -1,4 +1,4 @@
-Deploy all our docker images with SQL Server
+Deploy all our docker images with PostgresSQL 
 
 * **Login to your portainer**
 
@@ -30,7 +30,7 @@ services:
       depends_on:
         - db
       environment:
-        - DB_SERVER=147.139.1.59
+        - DB_SERVER={Your Server IP}
         - DB_PORT=5432
         - DB_USER=postgres
         - PASSWORD=Excel-ASP@2022
