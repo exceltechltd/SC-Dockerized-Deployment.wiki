@@ -3,17 +3,44 @@
 **Clone Repository**
 
 * `git clone https://github.com/labibmahir/SC_Plus_Version_2.git`
-* Open with VS Code if you don't have download from [here](https://code.visualstudio.com/download)
-
 
 ## Create Docker file for WEB
 
-**Make sure to file name should be like this `Dockerfile`**
+**Make sure to name your file like this: `Dockerfile`**
 
 * `touch Dockerfile`
 * `nano Dockerfile`
-* Past the following Coder from [here](https://github.com/exceltechltd/SC-Dockerized-Deployment/wiki/Dockerfile-For-WEB)
+* Paste the following Code: 
 
+```
+#See https://aka.ms/containerfastmode to understand how Visual Studio uses this Dockerfile to build your images for faster debugging.
+
+FROM mcr.microsoft.com/dotnet/aspnet:6.0 AS base
+WORKDIR /app
+EXPOSE 80
+
+FROM mcr.microsoft.com/dotnet/sdk:6.0 AS build
+WORKDIR /src
+COPY ["Web/Web.csproj", "Web/"]
+COPY ["Domain/Domain.csproj", "Domain/"]
+COPY ["Utilities/Utilities.csproj", "Utilities/"]
+COPY ["Infrastructure/Infrastructure.csproj", "Infrastructure/"]
+COPY ["Infrastructure.PostgreSQL/Infrastructure.PostgreSQL.csproj", "Infrastructure.PostgreSQL/"]
+RUN dotnet restore "Web/Web.csproj"
+COPY . .
+WORKDIR "/src/Web"
+RUN dotnet build "Web.csproj" -c Release -o /app/build
+
+FROM build AS publish
+RUN dotnet publish "Web.csproj" -c Release -o /app/publish /p:UseAppHost=false
+
+FROM base AS final
+WORKDIR /app
+COPY --from=publish /app/publish .
+ENTRYPOINT ["dotnet", "Web.dll"]
+```
+
+* Save & Exit
 
 ## Create Dockerignore file for WEB
 
@@ -21,7 +48,36 @@
 
 * `touch .dockerignore`
 * `nano .dockerignore`
-* Past the following Coder from [here](https://github.com/exceltechltd/SC-Dockerized-Deployment/wiki/Dockerignone-For-WEB)
+* Paste the following Code:
+
+```
+**/.classpath
+**/.dockerignore
+**/.env
+**/.git
+**/.gitignore
+**/.project
+**/.settings
+**/.toolstarget
+**/.vs
+**/.vscode
+**/*.*proj.user
+**/*.dbmdl
+**/*.jfm
+**/azds.yaml
+**/bin
+**/charts
+**/docker-compose*
+**/Dockerfile*
+**/node_modules
+**/npm-debug.log
+**/obj
+**/secrets.dev.yaml
+**/values.dev.yaml
+LICENSE
+README.md
+```
+
 * Save & Exit
 
 ## Now Create Docker Image for WEB
