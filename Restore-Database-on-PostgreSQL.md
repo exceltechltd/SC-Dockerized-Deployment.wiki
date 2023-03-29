@@ -48,5 +48,5 @@
 ![image](https://user-images.githubusercontent.com/92359442/221344309-ecb3c26d-d1fe-4a4a-a013-73060e82ef26.png)
 
 
-## Thank you so much for following. Please leave a comment & if you find any issue, kindly let us know.
+## Thank you so much for following. Please leave a comment & if you find any issue kindly let us know.
 
