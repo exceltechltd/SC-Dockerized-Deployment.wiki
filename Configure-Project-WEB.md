@@ -84,4 +84,4 @@ README.md
 
 * `docker build -t {Dockerhub Username}/sc-web:v0.0.1 --file .\Web\Dockerfile .`
 
-[Next](https://github.com/exceltechltd/SC-Dockerized-Deployment/wiki/Publish-App-into-Docker-Hub)
+[Next](https://github.com/exceltechltd/SC-Dockerized-Deployment/wiki/Configure-Project-Admin)
