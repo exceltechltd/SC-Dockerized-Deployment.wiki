@@ -9,39 +9,7 @@ Our server part is ready and in the next steps we will configure our SC project.
 
 **Firstly we will Configure API part of our application**
 
-* `nano Program.cs`
-
-**Define all of this Variable for Database Configuration**
-
-```
-var server = builder.Configuration["DB_SERVER"];
-var port = builder.Configuration["DB_PORT"];
-var user = builder.Configuration["DB_USER"];
-var password = builder.Configuration["PASSWORD"];
-var database = builder.Configuration["DATABASE_NAME"];
-var ServerUrl = $"Server={server}; database={database}; port={port}; User ID={user}; Password={password}; Integrated Security=True" ;
-```
-
-**Declare Database Connection**
-
-`builder.Services.AddDbContext<DataContext>(x => x.UseNpgsql(ServerUrl));`
-
-
-Now Save and exit
-
-## Configure Properties
-
-* `cd Properties`
-* `nano launchSettings.json`
-* Change ssl port `"sslPort":0`
-* Change environment `"ASPNETCORE_ENVIRONMENT": "Production"`
-* Save and Exit
-
-**Create a JSON File for Production**
-
-* `touch appsettings.Production.json`
-* `nano appsettings.Production.json`
-* paste the following code, then save and exit
+## Configure the `appsettings.json` file for API
 
 ```
 {
@@ -51,9 +19,62 @@ Now Save and exit
       "Microsoft.AspNetCore": "Warning"
     }
   },
-  "AllowedHosts": "*"
+
+  "ConnectionStrings": {
+    "DBLocation":  "Data Source={Your Server IP};Initial Catalog={Your DB Name};MultipleActiveResultSets=true;TrustServerCertificate=True;user Id={Your DB User};password={Your DB Password}"
+  },
+  "Serilog": {
+    "MinimumLevel": {
+      "Default": "Information",
+      "Override": {
+        "Microsoft": "Warning",
+        "Microsoft.Hosting.Lifetime": "Information",
+        "System": "Warning",
+        "Microsoft.AspNetCore.Authentication": "Information",
+        "Microsoft.EntityFrameworkCore": "Error"
+      },
+      "Using": [ "Serilog.Sinks.MSSqlServer" ]
+    },
+    "WriteTo": [
+      {
+        "Name": "File",
+        "Args": {
+          "path": "Serilogs\\AppLogs.txt",
+          "rollingInterval": "Day", // Rolling Interval  
+          "outputTemplate": "{Timestamp:dd-MMM-yyyy HH:mm:ss.fff zzz} [{Level:u3}] {Message:lj}{NewLine}{Exception}"
+        }
+      },
+      {
+        "Name": "MSSqlServer",
+        "Args": {
+          "DBLocation": "Data Source=DESKTOP-RPOVMNF\\SQLEXPRESS;Initial Catalog=SmartCareEvo;Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=True",
+          "tableName": "SCLogs",
+          "autoCreateSqlTable": true
+        }
+      }
+    ],
+    "TableName": "SCLogs",
+    "LogFilePath": "Serilogs\\AppLogs.txt",
+    "Enrich": [ "FromLogContext" ]
+
+  },
+
+  "AllowedHosts": "*",
+
+  "CorsSetup": {
+    "UrlName": "*"
+  }
 }
+
 ```
+
+## Configure Properties
+
+* `cd Properties`
+* `nano launchSettings.json`
+* Change ssl port `"sslPort":0`
+* Change environment `"ASPNETCORE_ENVIRONMENT": "Production"`
+* Save and Exit
 
 ## Create Docker file for API
 
@@ -73,10 +94,9 @@ EXPOSE 80
 FROM mcr.microsoft.com/dotnet/sdk:6.0 AS build
 WORKDIR /src
 COPY ["Api/Api.csproj", "Api/"]
-COPY ["Infrastructure.PostgreSQL/Infrastructure.PostgreSQL.csproj", "Infrastructure.PostgreSQL/"]
+COPY ["Infrastructure/Infrastructure.csproj", "Infrastructure/"]
 COPY ["Domain/Domain.csproj", "Domain/"]
 COPY ["Utilities/Utilities.csproj", "Utilities/"]
-COPY ["Infrastructure/Infrastructure.csproj", "Infrastructure/"]
 RUN dotnet restore "Api/Api.csproj"
 COPY . .
 WORKDIR "/src/Api"
@@ -135,7 +155,7 @@ README.md
 
 **To Create Docker Image Enter the Root Directory of our Application and Run the following Command**
 
-* `docker build -t {Dockerhub Username}/sc-api:v0.0.1 --file .\Api\Dockerfile .`
+* `docker build -t {Dockerhub Username}/carepro-api:v0.0.1 --file .\Api\Dockerfile .`
 
 **The docker build command explanation is as follows**
 
