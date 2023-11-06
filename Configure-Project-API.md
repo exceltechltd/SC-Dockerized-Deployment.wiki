@@ -145,4 +145,4 @@ README.md
  
 
 
-[Next](https://github.com/exceltechltd/SC-Dockerized-Deployment/wiki/Publish-App-into-Docker-Hub)
+[Next](https://github.com/exceltechltd/SC-Dockerized-Deployment/wiki/Configure-Project-WEB)
