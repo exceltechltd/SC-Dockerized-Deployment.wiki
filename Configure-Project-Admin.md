@@ -1,8 +1,8 @@
 ## Let's get started
 
-**Clone Repository**
+**Go to the admin directory**
 
-* `git clone https://github.com/labibmahir/SC_Plus_Version_2.git`
+* `cd SC.Web.Admin`
 
 ## Configure the `appsettings.json` file for Admin
 
