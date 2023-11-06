@@ -58,7 +58,6 @@ COPY ["Web/Web.csproj", "Web/"]
 COPY ["Domain/Domain.csproj", "Domain/"]
 COPY ["Utilities/Utilities.csproj", "Utilities/"]
 COPY ["Infrastructure/Infrastructure.csproj", "Infrastructure/"]
-COPY ["Infrastructure.PostgreSQL/Infrastructure.PostgreSQL.csproj", "Infrastructure.PostgreSQL/"]
 RUN dotnet restore "Web/Web.csproj"
 COPY . .
 WORKDIR "/src/Web"
@@ -71,6 +70,7 @@ FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
 ENTRYPOINT ["dotnet", "Web.dll"]
+
 ```
 
 * Save & Exit
@@ -115,6 +115,6 @@ README.md
 
 ## Now Create Docker Image for WEB
 
-* `docker build -t {Dockerhub Username}/sc-web:v0.0.1 --file .\Web\Dockerfile .`
+* `docker build -t {Dockerhub Username}/carepro-web:v0.0.1 --file .\Web\Dockerfile .`
 
 [Next](https://github.com/exceltechltd/SC-Dockerized-Deployment/wiki/Configure-Project-Admin)
