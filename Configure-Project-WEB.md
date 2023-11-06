@@ -4,6 +4,39 @@
 
 * `git clone https://github.com/labibmahir/SC_Plus_Version_2.git`
 
+## Configure the `appsettings.json` file for Admin
+
+```
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*",
+
+  "SmartCareSettings": {
+    "SCApiBaseUri": "`{Replace with your API URL}`/sc-api/",
+    "DrugSetting": "1",
+    "InvestigationSettings": "3"
+  },
+
+  //GET Days varriable
+  "HTSMonth": {
+    //HTS Last Tested Date in days
+    "LastTestedDateInMonth": 90,
+    //Get Peducatric Age in days
+    "PediaticAgeByDay": 5840
+  },
+
+  "ProjectSetup": {
+    "SpecialTag": "Training Portal"
+  }
+}
+
+```
+
 ## Create Docker file for WEB
 
 **Make sure to name your file like this: `Dockerfile`**
