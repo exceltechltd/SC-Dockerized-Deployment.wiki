@@ -12,6 +12,7 @@
 * [Portainer Setup](https://github.com/exceltechltd/SC-Dockerized-Deployment/wiki/Portainer-Setup)
 * [Configure Project API](https://github.com/exceltechltd/SC-Dockerized-Deployment/wiki/Configure-Project-API)
 * [Configure Project WEB](https://github.com/exceltechltd/SC-Dockerized-Deployment/wiki/Configure-Project-WEB)
+* [Configure Project ADMIN](https://github.com/exceltechltd/SC-Dockerized-Deployment/wiki/Configure-Project-Admin)
 * [Publish App into Docker Hub](https://github.com/exceltechltd/SC-Dockerized-Deployment/wiki/Publish-App-into-Docker-Hub)
 * [Deploy WEB, API & Database to Ubuntu Server using Portainer](https://github.com/exceltechltd/SC-Dockerized-Deployment/wiki/Deploy-WEB,-API-&-Database-to-Ubuntu-Server-using-Portainer)
 * [Restore Database](https://github.com/exceltechltd/SC-Dockerized-Deployment/wiki/Restore-Database-on-PostgreSQL)
