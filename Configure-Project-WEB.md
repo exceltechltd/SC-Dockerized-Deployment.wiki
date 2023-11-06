@@ -37,6 +37,14 @@
 
 ```
 
+## Configure Properties
+
+* `cd Properties`
+* `nano launchSettings.json`
+* Change ssl port `"sslPort":0`
+* Change environment `"ASPNETCORE_ENVIRONMENT": "Production"`
+* Save and Exit
+
 ## Create Docker file for WEB
 
 **Make sure to name your file like this: `Dockerfile`**
