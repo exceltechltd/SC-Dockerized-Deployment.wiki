@@ -32,6 +32,14 @@
 
 ```
 
+## Configure Properties
+
+* `cd Properties`
+* `nano launchSettings.json`
+* Change ssl port `"sslPort":0`
+* Change environment `"ASPNETCORE_ENVIRONMENT": "Production"`
+* Save and Exit
+
 
 ## Create Docker file for Admin
 
