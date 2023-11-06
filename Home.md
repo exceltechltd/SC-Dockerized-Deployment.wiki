@@ -1,6 +1,6 @@
-# Smart Care Dockerized Production Deploy on Ubuntu Server
+# CarePro Dockerized Production Deploy on Ubuntu Server
 
-**Complete Following Process Step by Step to deploy the `SC` Apps into `Ubuntu Server` using `Docker Swarm Rocks`**
+**Complete Following Process Step by Step to deploy the `CarePro` Apps into `Ubuntu Server` using `Docker Swarm Rocks`**
 
 * Collect a Ubuntu Server VM from  [ [GCP](https://cloud.google.com/), [AWS](https://aws.amazon.com/), [Azure](https://azure.microsoft.com/en-us/) ] Or You Can Install [Ubuntu Server OS on your Physical Machine](https://ubuntu.com/tutorials/install-ubuntu-server#1-overview) For this demonstration, we're considering: `Ubuntu 20.04 LTS`
 * [Install Docker on your local machine](https://docs.docker.com/get-docker/) and [Create a Docker Hub account](https://hub.docker.com/signup)
