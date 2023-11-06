@@ -1,10 +1,10 @@
 ## Let's get started
 
-**Clone Repository**
+**Go to the web directory**
 
-* `git clone https://github.com/labibmahir/SC_Plus_Version_2.git`
+* `cd Web`
 
-## Configure the `appsettings.json` file for Admin
+## Configure the `appsettings.json` file for Web
 
 ```
 {
