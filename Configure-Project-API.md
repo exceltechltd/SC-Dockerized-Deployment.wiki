@@ -1,5 +1,5 @@
 We have already completed readiness of our server environment and now we're ready to deploy our project into production server.
-Our server part is ready and in the next steps we will configure our SC project.
+Our server part is ready and in the next steps we will configure our CarePro project.
 
 ## Let's get started
 
