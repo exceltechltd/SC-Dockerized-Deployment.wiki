@@ -107,4 +107,4 @@ volumes:
 * `ADMIN_SITE` :  `carepro-admin.example.com`
 * Deploy the stack
 
-[Next](https://github.com/exceltechltd/SC-Dockerized-Deployment/wiki/Restore-Database-on-PostgreSQL)
+[Next](https://github.com/exceltechltd/SC-Dockerized-Deployment/wiki/Restore-Database-on-SQLServer-DB)
